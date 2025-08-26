@@ -1,0 +1,124 @@
+{
+  "name": "campus-management-erp-backend",
+  "version": "1.0.0",
+  "description": "Campus Management ERP System Backend - Node.js API",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "test:integration": "jest --testPathPattern=integration",
+    "lint": "eslint src/",
+    "lint:fix": "eslint src/ --fix",
+    "format": "prettier --write src/",
+    "db:migrate": "prisma migrate dev",
+    "db:generate": "prisma generate",
+    "db:seed": "node prisma/seed.js",
+    "db:reset": "prisma migrate reset",
+    "db:studio": "prisma studio",
+    "create-admin": "node scripts/create-admin.js",
+    "backup": "node scripts/backup.js",
+    "build": "npm run lint && npm test",
+    "docker:build": "docker build -t campus-erp-backend .",
+    "docker:run": "docker run -p 5000:5000 campus-erp-backend"
+  },
+  "keywords": [
+    "campus-management",
+    "erp",
+    "education",
+    "student-portal",
+    "faculty-portal",
+    "admin-portal",
+    "nodejs",
+    "express",
+    "postgresql",
+    "prisma"
+  ],
+  "author": "Campus ERP Team",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "helmet": "^7.1.0",
+    "morgan": "^1.10.0",
+    "compression": "^1.7.4",
+    "express-rate-limit": "^7.1.5",
+    "express-validator": "^7.0.1",
+    "@prisma/client": "^5.6.0",
+    "prisma": "^5.6.0",
+    "jsonwebtoken": "^9.0.2",
+    "bcryptjs": "^2.4.3",
+    "multer": "^1.4.5-lts.1",
+    "sharp": "^0.32.6",
+    "nodemailer": "^6.9.7",
+    "socket.io": "^4.7.4",
+    "redis": "^4.6.10",
+    "bull": "^4.12.2",
+    "winston": "^3.11.0",
+    "winston-daily-rotate-file": "^4.7.1",
+    "node-cron": "^3.0.3",
+    "uuid": "^9.0.1",
+    "joi": "^17.11.0",
+    "dotenv": "^16.3.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.0",
+    "express-async-errors": "^3.1.1",
+    "http-status-codes": "^2.3.0",
+    "moment": "^2.29.4",
+    "lodash": "^4.17.21",
+    "csv-parser": "^3.0.0",
+    "csv-writer": "^1.6.0",
+    "pdf-lib": "^1.17.1",
+    "puppeteer": "^21.5.2",
+    "twilio": "^4.19.0",
+    "aws-sdk": "^2.1489.0",
+    "firebase-admin": "^11.11.1",
+    "agenda": "^5.0.0",
+    "express-fileupload": "^1.4.3",
+    "archiver": "^6.0.1",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "jest": "^29.7.0",
+    "supertest": "^6.3.3",
+    "eslint": "^8.54.0",
+    "eslint-config-standard": "^17.1.0",
+    "eslint-plugin-import": "^2.29.0",
+    "eslint-plugin-node": "^11.1.0",
+    "eslint-plugin-promise": "^6.1.1",
+    "prettier": "^3.1.0",
+    "@types/jest": "^29.5.8",
+    "cross-env": "^7.0.3"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js",
+      "!src/config/*.js"
+    ],
+    "coverageThreshold": {
+      "global": {
+        "branches": 80,
+        "functions": 80,
+        "lines": 80,
+        "statements": 80
+      }
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/naughtyXarunabh/campus-management-erp-system.git"
+  },
+  "bugs": {
+    "url": "https://github.com/naughtyXarunabh/campus-management-erp-system/issues"
+  },
+  "homepage": "https://github.com/naughtyXarunabh/campus-management-erp-system#readme"
+}
